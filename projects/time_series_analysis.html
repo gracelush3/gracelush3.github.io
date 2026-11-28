@@ -46,7 +46,7 @@
                     MODIS NDVI raster datasets using R.</li>
                 <li>Analyzed vegetation patterns using 
                     median NDVI calculations and regional
-                    time-series summaries</li>
+                    time-series summaries.</li>
                 <li>Applied the BFAST change detection
                     algorithm to identify significant 
                     changes in vegetation trends.</li>
@@ -89,23 +89,65 @@
             </div>
         </section>
 
+
+        <section>
+            <h2>Code Examples</h2>
+
+            <div class="project-image">
+                <img src="../NDVI_porcessing_code.png"
+                     alt="Processing Code Image"
+                     class="project-image">
+    
+                <p class="image-caption">
+                    <strong>Figure 3. </strong> R code used to process the 
+                    MODIS NDVI raster time series and calculate median 
+                    vegetation index values across the study period.
+                </p>
+            </div>
+
+            <div class="project-image">
+                <img src="../reclass_code.png"
+                     alt="Reclassification Code Image"
+                     class="project-image">
+    
+                <p class="image-caption">
+                    <strong>Figure 4. </strong> R code demonstrating the 
+                    reclassification of annual land-cover data into 
+                    forested and non-forested categories to assess 
+                    changes in forest cover over time.
+                </p>
+            </div>
+
+            <div class="project-image">
+                <img src="../net_change_code.png"
+                     alt="Net Forested Code"
+                     class="project-image">
+    
+                <p class="image-caption">
+                    <strong>Figure 5. </strong> R code used to calculate 
+                    annual forest gain, forest loss, and net forest change 
+                    from a multi-year land-cover dataset.
+                </p>
+            </div>
+        </section>
         <section>
             <h2>Tools & Technologies</h2>
             <p>
-                ArcGIS Pro | QGIS | PostgreSQL | PostGIS | SQL |
-                Landsat 8 | NDVI | OLS | GWR
+                R | terra | sf | dplyr | tidyr | ggplot2 | lubridate, 
+                MODIS | Landsat | NDVI | BFAST
             </p>
         </section>
 
         <section>
             <h2>Key Deliverables</h2>
-            <p>
-                Produced vegetation index maps, statistical model
-                comparisons, and spatial visualizations of local
-                regression results to examine geographic patterns
-                in green space distribution and neighbourhood
-                demographics.
-            </p>
+            <ul>
+                <li> Median NDVI raster map.</li>
+                <li> Monthly NDVI time-series visualization.</li>
+                <li> BFAST vegetation change detection plots.</li>
+                <li> Land-cover comparison maps (1984–2016).</li>
+                <li> Annual forest gain and loss analysis.</li>
+                <li> Forest area change visualizations.</li>
+            </ul>
         </section>
 
         <p><a href="../index.html">← Back to Homepage</a></p>
