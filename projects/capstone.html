@@ -14,7 +14,7 @@
 <body>
 
     <header>
-        <h1>Green Space Equity and Spatial Regression</h1>
+        <h1>Mapping Shoreline Land Cover Change in Cable Bay, British Columbia using a Supervised Classification.</h1>
         <p>GIS | Remote Sensing | Geospatial Analysis</p>
     </header>
 
@@ -28,12 +28,20 @@
             <h2>Project Overview</h2>
 
             <p>
-                Investigated the spatial relationship between urban
-                green space and neighbourhood demographic characteristics
-                across Vancouver, British Columbia. Combined Landsat
-                satellite imagery with 2021 Canadian Census data to
-                assess vegetation distribution and explore potential
-                inequalities in access to urban green space.
+                This project used high-resolution satellite imagery and remote sensing 
+                techniques to assess shoreline land cover changes in Cable Bay, 
+                British Columbia, between 2020 and 2025. Six land cover classes were 
+                mapped using supervised classification, followed by pixel-based change 
+                detection to quantify transitions between classes.
+            </p>
+                
+            <p>
+                Results showed an increase in upland non-forested vegetation 
+                and a decline in bare substrate, with notable changes 
+                also occurring across open water and intertidal mudflat areas. 
+                The findings highlight the dynamic nature of coastal environments 
+                and demonstrate how satellite-based monitoring can support habitat 
+                change assessment and inform future coastal management and conservation.
             </p>
         </section>
 
@@ -41,12 +49,32 @@
             <h2>Methods & Analysis</h2>
 
             <ul>
-                <li>Used SQL and PostGIS to query, filter, and join census data with spatial dissemination area boundaries.</li>
-                <li>Processed Landsat 8 imagery and calculated the Normalized Difference Vegetation Index (NDVI).</li>
-                <li>Applied zonal statistics to summarize vegetation characteristics across census dissemination areas.</li>
-                <li>Used Exploratory Regression and Ordinary Least Squares (OLS) to evaluate relationships between vegetation and demographic variables.</li>
-                <li>Applied Geographically Weighted Regression (GWR) to examine how these relationships varied spatially.</li>
-                <li>Created thematic maps showing standardized residuals, local R² values, and regression coefficients.</li>
+                <li> Acquired Sentinal-2 imagery for years 2020 and 2025 (bands B2, B3, B4, and B8) 
+                    which were then resampled to a common spatial grid, and used to create 
+                    temporal mosaics to account for atmospheric conditions and sensor differences 
+                    before they were stacked into single multi-band rasters.</li>
+                
+                <li> Six land cover classes were identified using Sentinel-2 imagery. 
+                    Training polygons were manually digitized and divided into 70% 
+                    training and 30% validation samples. Spectral reflectance values 
+                    were extracted to support supervised classification.</li>
+                
+                <li> A Maximum Likelihood Classification (MLC) algorithm was trained 
+                    using 2025 Sentinel-2 imagery and geographically diverse training 
+                    data from the greater Nanaimo area. Model performance was evaluated 
+                    using a separate validation dataset and confusion matrix. The trained 
+                    classifier was then applied to the 2020 and 2025 imagery to produce 
+                    land cover maps for Cable Bay.</li>
+                
+                <li> Land cover changes between 2020 and 2025 were assessed using 
+                    post-classification comparison. Gains, losses, and net area 
+                    changes were calculated for each class, with a focus on open 
+                    water transitions to examine shoreline dynamics.</li>
+                
+                <li> Classified land cover maps and change rasters were created 
+                    to visualize spatial patterns. Bar plots summarized area changes
+                    and transitions involving open water.</li>
+                
             </ul>
         </section>
 
@@ -72,8 +100,8 @@
         <section>
             <h2>Tools & Technologies</h2>
             <p>
-                ArcGIS Pro | QGIS | PostgreSQL | PostGIS | SQL |
-                Landsat 8 | NDVI | OLS | GWR
+                ArcGIS Pro | QGIS | MLC | Sentinal-2 |
+                False Colour Composite| Consusion Matrix | R | SQL
             </p>
         </section>
 
